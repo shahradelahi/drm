@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "semi": false,
+  "trailingComma": "all",
+  "singleQuote": true,
+  "arrowParens": "always",
+  "sortPackageJson": true,
+  "ignorePatterns": [
+    "target",
+    "dist",
+    ".yarn",
+    "/*.js",
+    "/*.mjs",
+    "/*.cjs",
+    "/index.js",
+    "index.d.ts",
+    "pnpm-lock.yaml"
+  ]
+}
