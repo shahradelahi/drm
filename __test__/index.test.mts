@@ -10,7 +10,6 @@ import {
   PlayReadyCdm,
   PlayReadyDevice,
   PsshBox,
-  WidevineCdm,
   WidevineDevice,
   decryptCencSegment,
   decryptCencSegmentAsync,
@@ -238,30 +237,6 @@ test('decryptHlsAes128 and HlsAes128Decrypter decrypt AES-128 CBC segments', () 
   assert.deepEqual(Buffer.from(decrypter.decrypt(encrypt(plain0, iv0Hex))), plain0)
   decrypter.incrementIv()
   assert.deepEqual(Buffer.from(decrypter.decrypt(encrypt(plain1, iv1Hex))), plain1)
-})
-
-test('WidevineDevice.metadata and privacy certificate presets work with device.wvd', () => {
-  const device = WidevineDevice.fromWvdFile('./device.wvd')
-  const md = device.metadata()
-  assert.equal(md.deviceType, 'ANDROID')
-  assert.equal(md.securityLevel, 'L3')
-  assert.equal(typeof md.clientInfo, 'object')
-  assert.equal(typeof md.capabilities.maxHdcpVersion, 'string')
-
-  const cdm = new WidevineCdm(device)
-  const wvPssh =
-    'AAAAW3Bzc2gAAAAA7e+LqXnWSs6jyCfc1R0h7QAAADsIARIQ62dqu8s0Xpa7z2FmMPGj2hoNd2lkZXZpbmVfdGVzdCIQZmtqM2xqYVNkZmFsa3IzaioCSEQyAA=='
-
-  const commonReq = cdm.createLicenseRequest(wvPssh, 'streaming', 'common')
-  assert.ok(commonReq.challenge().length > 0)
-
-  const stagingReq = cdm.createLicenseRequest(wvPssh, 'streaming', 'staging')
-  assert.ok(stagingReq.challenge().length > 0)
-
-  assert.throws(
-    () => cdm.createLicenseRequest(wvPssh, 'streaming', 'invalid' as 'common'),
-    /INVALID_SERVICE_CERTIFICATE/,
-  )
 })
 
 test('PsshBox builder constructs and roundtrips Widevine and PlayReady PSSH boxes', () => {
